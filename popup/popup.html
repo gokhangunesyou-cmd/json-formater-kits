@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Formatter DevKit - Headers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container" id="popup-root">
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">{ }</span>
+        <div>
+          <h1>JSON Formatter DevKit</h1>
+          <p class="subtitle">Request Header Injector</p>
+        </div>
+      </div>
+      <div class="header-right-actions">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Theme">
+          <span id="theme-icon">☀</span>
+        </button>
+        <div class="global-switch-container">
+          <span class="status-label">Master</span>
+          <label class="switch">
+            <input type="checkbox" id="global-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Section: Add Rule Form -->
+      <section class="form-card">
+        <h3>Add Injection Rule</h3>
+        <form id="rule-form">
+          <div class="input-group">
+            <label for="rule-domain">Domain Pattern</label>
+            <input type="text" id="rule-domain" placeholder="e.g. api.example.com or * (all)" required>
+            <span class="input-helper">Matches the domain where the header will be injected.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group half">
+              <label for="rule-header">Header Name</label>
+              <input type="text" id="rule-header" placeholder="e.g. Authorization" required>
+            </div>
+            <div class="input-group half">
+              <label for="rule-value">Header Value</label>
+              <input type="text" id="rule-value" placeholder="e.g. Bearer token_xyz" required>
+            </div>
+          </div>
+
+          <button type="submit" id="save-btn" class="btn btn-primary">
+            <span>+</span> Add Rule
+          </button>
+        </form>
+      </section>
+
+      <!-- Section: Rules List -->
+      <section class="rules-list-section">
+        <div class="section-header">
+          <h3>Active Injection Rules (<span id="rule-count">0</span>)</h3>
+          <button id="clear-all-btn" class="btn btn-link">Clear All</button>
+        </div>
+        <div id="rules-list" class="rules-list">
+          <!-- Rules will be injected here by popup.js -->
+          <div class="empty-state" id="empty-state">
+            <p>No header rules configured yet.</p>
+            <p class="empty-hint">Requests will not be modified.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>JSON Formatter DevKit v1.0.0</span>
+      </div>
+      <a href="#" id="help-link" class="help-link">How to use?</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
